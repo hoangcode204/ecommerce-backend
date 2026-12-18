@@ -7,7 +7,9 @@ import org.springframework.data.redis.repository.configuration.EnableRedisReposi
 @Configuration
 @EnableRedisRepositories(
         basePackages = "com.danghung.ecommerce.repository",
-        enableKeyspaceEvents = RedisKeyValueAdapter.EnableKeyspaceEvents.ON_STARTUP
+        // Temporary local setup: don't connect to Redis just to start the expiry listener.
+        // Redis-backed authentication and verification flows still require Redis when invoked.
+        enableKeyspaceEvents = RedisKeyValueAdapter.EnableKeyspaceEvents.OFF
 )
 public class RedisConfig {
 }

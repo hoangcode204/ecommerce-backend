@@ -12,6 +12,9 @@ app:
     phone-number: ${APP_ADMIN_PHONE_NUMBER}
 
 spring:
+  config:
+    import: optional:file:.env[.properties]
+
   profiles:
     active: dev
 
@@ -30,7 +33,7 @@ spring:
   flyway:
     enabled: ${SPRING_FLYWAY_ENABLED:true}
     locations: classpath:db/migration
-    baseline-on-migrate: false
+    baseline-on-migrate: true
     validate-on-migrate: true
     clean-disabled: true
 
