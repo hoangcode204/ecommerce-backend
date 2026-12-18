@@ -9,9 +9,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
-
 @Entity
 @Table(name = "carriers")
 @Getter
@@ -34,5 +31,5 @@ public class Carrier extends BaseEntity {
 
     @Column(name = "is_active", nullable = false)
     @Builder.Default
-    boolean isActive = true;
+    Boolean isActive = true;
 }

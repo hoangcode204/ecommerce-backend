@@ -24,9 +24,7 @@ public interface UserMapper {
     @Mapping(target = "fullName", expression = "java(request.fullName().trim())")
     User toUser(RegisterRequest request);
 
-    @Mapping(target = "active", source = "user.active")
     UserResponse toResponse(User user, Set<RoleName> roles);
 
-    @Mapping(target = "fullName", expression = "java(request.fullName().trim())")
     void update(UpdateProfileRequest request, @MappingTarget User user);
 }
