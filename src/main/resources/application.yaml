@@ -74,6 +74,7 @@ openapi:
 
 aws:
   s3:
+    enabled: ${S3_ENABLED:false}
     region: ${S3_REGION}
     secret-key: ${S3_SECRET_KEY}
     access-key: ${S3_ACCESS_KEY}
