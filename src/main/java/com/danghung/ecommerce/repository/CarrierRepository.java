@@ -10,16 +10,12 @@ import java.util.List;
 import java.util.Optional;
 
 public interface CarrierRepository extends JpaRepository<Carrier, String> {
-    Optional<Carrier> findByIdAndDeletedFalseAndIsActiveTrue(String id);
-
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<Carrier> findByNameIgnoreCase(String name);
 
-    boolean existsByNameIgnoreCaseAndIdNot(String name, String id);
+    Optional<Carrier> findByIdAndDeletedFalse(String id);
 
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("select c from Carrier c where c.id = :id and c.deleted = false")
-    Optional<Carrier> findByIdForUpdate(@Param("id") String id);
+    boolean existsByNameIgnoreCaseAndIdNot(String name, String id);
 
     @Query("""
             select c from Carrier c
